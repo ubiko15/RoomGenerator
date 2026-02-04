@@ -23,6 +23,7 @@ export default function BuildingUploader({ onBuildingLoaded }: BuildingUploaderP
         if (result.success) {
             setStatus("success");
             setLoadedBuilding(result.building);
+            onBuildingLoaded(result.building);
         } else {
             setStatus("error");
             setErrorMessage(result.error);

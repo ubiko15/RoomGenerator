@@ -1,14 +1,10 @@
-// main.ts - Der Einstiegspunkt deiner App
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
 
-console.log("Hello TypeScript!");
-
-// Beispiel: TypeScript-Typen in Aktion
-function greet(name: string): string {
-    return `Hallo, ${name}!`;
-}
-
-const message = greet("Entwicklefr");
-document.getElementById("app")!.innerHTML = `<h1>${message}</h1>`;
-
-// Beachte: Das ! nach getElementById sagt TypeScript:
-// "Ich bin sicher, dass dieses Element existiert"
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
