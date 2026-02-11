@@ -1,9 +1,8 @@
 import { useState } from "react";
 import type { Building } from "./types/building";
 import BuildingUploader from "./components/buildngUploader";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
+import BulidingCanvas from "./components/buildingCanvas";
 
 function App() {
     const [currentBuilding, setCurrentBuilding] = useState<Building | null>(null);
@@ -11,12 +10,16 @@ function App() {
     const handleBuildingLoaded = (building: Building) => {
         setCurrentBuilding(building);
     };
+    const canvasWidth = 800;
+    const canvasHeight = 600;
 
     return (
         <div className="app">
             <h1>Raum Generator</h1>
 
             <BuildingUploader onBuildingLoaded={handleBuildingLoaded} />
+
+            {currentBuilding && <BulidingCanvas building={currentBuilding} width={canvasWidth} height={canvasHeight}></BulidingCanvas>}
 
             {currentBuilding && <BuildingInfo building={currentBuilding} />}
         </div>

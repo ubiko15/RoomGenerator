@@ -1,4 +1,5 @@
 import type { Building, Rectangle, Bounds } from "../types/building";
+import type { TypeList } from "../types/typeList";
 
 function isRectangle(obj: unknown): obj is Rectangle {
     if (typeof obj !== "object" || obj === null) {
@@ -80,4 +81,63 @@ export function validateBuildingLogic(building: Building) {
     ) {
         console.warn("Berechnete Grenzen stimmen nicnt mit angegebenen Grenzen überein.");
     }
+}
+
+export function validateTypeList(data: unknown): asserts data is BuildingType[] {
+    // Prüfung 1: Ist es ein Array?
+    if (!Array.isArray(data)) {
+        throw new Error("Type-Liste muss ein Array sein");
+    }
+
+    // Prüfung 2: Ist das Array leer?
+    if (data.length === 0) {
+        throw new Error("Type-Liste darf nicht leer sein");
+    }
+
+    // Prüfung 3: Validiere jeden Eintrag
+    data.forEach((item, index) => {
+        // Ist item ein Objekt?
+        if (typeof item !== "object" || item === null) {
+            throw new Error(`Eintrag ${index} ist kein Objekt`);
+        }
+
+        // WARUM 'as Record<string, unknown>'?
+        // Das ist ein TypeScript-Trick: Wir sagen "Das ist ein Objekt
+        // mit beliebigen String-Keys und beliebigen Werten"
+        const type = item as Record<string, unknown>;
+
+        // Prüfe typeId
+        if (typeof type.typeId !== "string" || type.typeId.trim() === "") {
+            throw new Error(`Eintrag ${index}: typeId fehlt oder ist kein String`);
+        }
+
+        // Prüfe typeName
+        if (typeof type.typeName !== "string" || type.typeName.trim() === "") {
+            throw new Error(`Eintrag ${index}: typeName fehlt oder ist kein String`);
+        }
+
+        // Prüfe locations
+        if (!Array.isArray(type.locations)) {
+            throw new Error(`Eintrag ${index}: locations muss ein Array sein`);
+        }
+
+        // Prüfe jede Location
+        type.locations.forEach((loc, locIndex) => {
+            if (typeof loc !== "object" || loc === null) {
+                throw new Error(`Eintrag ${index}, Location ${locIndex}: Ist kein Objekt`);
+            }
+
+            const location = loc as Record<string, unknown>;
+
+            if (typeof location.name !== "string") {
+                throw new Error(`Eintrag ${index}, Location ${locIndex}: name fehlt oder ist kein String`);
+            }
+
+            if (typeof location.probability !== "number") {
+                throw new Error(`Eintrag ${index}, Location ${locIndex}: probability fehlt oder ist keine Zahl`);
+            }
+        });
+    });
+
+    // Wenn wir hier ankommen: Alles OK!
 }

@@ -28,9 +28,9 @@ export async function loadBuilding(file: File): Promise<Building> {
     return data;
 }
 
-export type LoadResult = { success: true; building: Building } | { success: false; error: string };
+export type LoadBuildingResult = { success: true; building: Building } | { success: false; error: string };
 
-export async function loadBuildingSafe(file: File): Promise<LoadResult> {
+export async function loadBuildingSafe(file: File): Promise<LoadBuildingResult> {
     try {
         const building = await loadBuilding(file);
         return { success: true, building };
