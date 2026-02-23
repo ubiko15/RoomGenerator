@@ -112,16 +112,6 @@ src/
 
 See `raum-generator-spezifikation.md` for complete feature specification.
 
-## Learning Resources
-
-This project includes tutorial files for learning React and TypeScript:
-
-- `tutorial1.md` - Project setup & TypeScript basics
-- `tutorial2.md` - Building loading implementation
-- `tutorial3.md` - React component conversion
-- `tutorial4.md` - Canvas rendering
-- `tutorial5.md` - Enhanced building information display
-
 ## License
 
 Private project - no license specified.
