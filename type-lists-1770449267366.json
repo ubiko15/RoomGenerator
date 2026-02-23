@@ -1,0 +1,41 @@
+[
+  {
+    "typeId": "residential",
+    "typeName": "Wohnen",
+    "locations": []
+  },
+  {
+    "typeId": "education",
+    "typeName": "Bildung",
+    "locations": [
+      {
+        "name": "Schule",
+        "probability": 0
+      }
+    ]
+  },
+  {
+    "typeId": "health",
+    "typeName": "Gesundheit",
+    "locations": [
+      {
+        "name": "Krankenhaus",
+        "probability": 0
+      }
+    ]
+  },
+  {
+    "typeId": "utility",
+    "typeName": "Versorgung",
+    "locations": [
+      {
+        "name": "Supermarkt",
+        "probability": 0
+      },
+      {
+        "name": "Waffenshop",
+        "probability": 0
+      }
+    ]
+  }
+]

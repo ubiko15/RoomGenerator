@@ -1,73 +1,127 @@
-# React + TypeScript + Vite
+# Room Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based tool for generating and editing detailed room layouts for RPG games. Import building structures from external map generators and create item-filled interior spaces.
 
-Currently, two official plugins are available:
+## Technologies
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** with TypeScript
+- **Vite** for fast development and building
+- **Canvas API** for 2D rendering
 
-## React Compiler
+## Features Implemented
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### ✅ Building Management
 
-## Expanding the ESLint configuration
+- **JSON Import**: Load building structures from JSON files
+- **Validation**: Type-safe building data with comprehensive validation
+- **Properties Support**: Rectangles, floors, typeId, location, bounds
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### ✅ Visualization
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Canvas Rendering**: 2D visualization of building floor plans
+- **Coordinate Transformation**: Automatic scaling and centering
+- **Interactive Display**: Shows building boundaries and room rectangles
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### ✅ Building Information
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Display rectangle count, floor count, type, and location
+- Show building dimensions (width × height)
+- Type list loading for metadata management
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm
+
+### Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## Usage
+
+1. **Load Building**: Click "Gebäude laden" and select a JSON file (e.g., `building1rect.json`)
+2. **View Structure**: The building floor plan renders on the canvas
+3. **Check Info**: See building metadata below the canvas
+
+### Building JSON Format
+
+```json
+{
+    "rectangles": [{ "x": 0, "y": 0, "width": 100, "height": 50 }],
+    "floors": 3,
+    "typeId": "residential",
+    "location": "apartment",
+    "bounds": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 100,
+        "maxY": 50
+    }
+}
+```
+
+See `building_file_info.md` for detailed format specification.
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── buildngUploader.tsx    # Building file upload
+│   ├── buildingCanvas.tsx     # Canvas rendering
+│   └── typeListUploader.tsx   # Type metadata upload
+├── services/
+│   ├── buildingLoader.ts      # Building validation & loading
+│   ├── fileService.ts         # File reading utilities
+│   └── typeListLoader.ts      # Type list validation
+├── types/
+│   ├── building.ts            # Building interfaces
+│   └── typeList.ts            # Type metadata interfaces
+├── utils/
+│   ├── validation.ts          # Validation helpers
+│   └── canvasUtils.ts         # Canvas coordinate transformation
+└── App.tsx                    # Main application
+```
+
+## Planned Features
+
+- 🔲 **Item Library**: Create and manage furniture/object templates
+- 🔲 **Room Subdivision**: Generate walls and manually place doors
+- 🔲 **Item Generation**: Automatically place items based on building type
+- 🔲 **Multi-floor Navigation**: Switch between building floors
+- 🔲 **Interactive Editing**: Drag, resize, and delete items manually
+- 🔲 **Export System**: Save modified buildings with all room data
+
+See `raum-generator-spezifikation.md` for complete feature specification.
+
+## Learning Resources
+
+This project includes tutorial files for learning React and TypeScript:
+
+- `tutorial1.md` - Project setup & TypeScript basics
+- `tutorial2.md` - Building loading implementation
+- `tutorial3.md` - React component conversion
+- `tutorial4.md` - Canvas rendering
+- `tutorial5.md` - Enhanced building information display
+
+## License
+
+Private project - no license specified.
